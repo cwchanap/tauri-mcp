@@ -79,3 +79,8 @@ tauri-plugin = { version = "2", features = ["build"] }
 
 [lints.clippy]
 too_many_lines = "warn"
+
+# Reduce dev target size while preserving the declared Rust 1.70 MSRV.
+# Numeric level 1 omits variable/type debuginfo; line-tables-only needs 1.71.
+[profile.dev]
+debug = 1
